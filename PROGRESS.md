@@ -19,3 +19,15 @@ NOT yet verified (pending, run on a machine with network + Docker):
 
 ## Next
 Milestone 2: exercise environment (exercise seed data, Docker-isolated execution, editor, submissions).
+
+## Milestone 2
+### Stage 2.0: audit (done)
+- Reusable: all 9 models, `get_db`, `api_router`, test fixtures (SQLite), Next.js `/api` proxy, `docker-compose.yml`.
+- Missing: exercise metadata columns, seed data, executor, exercise/submission APIs, editor UI, Submission result columns (added in 2.3).
+- Not checked: the contents of the local Alembic migration (GitHub shows one commit; the migration may be unpushed).
+
+### Stage 2.1: curriculum and database (written; awaiting local verification)
+- `Exercise` gains `slug`, `position`, `learning_objectives`, `examples`, `expected_behavior`, `hints` (needs a new migration).
+- 9 modules, 16 concepts, 18 exercises in `backend/app/seed/curriculum_data.py`; pydantic validation; idempotent loader (`python -m app.seed`).
+- Executed in sandbox: every reference solution passes all of its tests, and no starter code passes all of them (plain Python subprocess, not Docker).
+- NOT executed (needs your machine): `pytest` (new `tests/test_seed.py`), Alembic migration, seeding PostgreSQL.
