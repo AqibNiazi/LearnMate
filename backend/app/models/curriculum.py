@@ -1,6 +1,6 @@
 from typing import Any
 
-from sqlalchemy import JSON, CheckConstraint, ForeignKey, String, Text
+from sqlalchemy import JSON, CheckConstraint, ForeignKey, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -39,10 +39,17 @@ class Concept(Base):
 class Exercise(Base):
     __tablename__ = "exercises"
     __table_args__ = (
-        CheckConstraint("difficulty BETWEEN 1 AND 5", name="difficulty_range"),
-    )
+    CheckConstraint("difficulty BETWEEN 1 AND 5", name="difficulty_range"),
+ UniqueConstraint(
+    "module_id",
+    "position",
+    name="uq_exercises_module_position",
+)
+)
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(80), unique=True)  # stable public identifier
+    position: Mapped[int] = mapped_column(default=0)  # order within the module
     module_id: Mapped[int] = mapped_column(ForeignKey("learning_modules.id"), index=True)
     concept_id: Mapped[int] = mapped_column(ForeignKey("concepts.id"), index=True)
     title: Mapped[str] = mapped_column(String(200))
@@ -52,6 +59,11 @@ class Exercise(Base):
     reference_solution: Mapped[str] = mapped_column(Text)
     test_cases: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     common_misconceptions: Mapped[list[str]] = mapped_column(JSON, default=list)
+    learning_objectives: Mapped[list[str]] = mapped_column(JSON, default=list)
+    examples: Mapped[list[dict[str, str]]] = mapped_column(JSON, default=list)  # public input/output samples
+    expected_behavior: Mapped[str] = mapped_column(Text, default="")
+    # Server-side only until the tutoring milestone serves them through the adaptive engine.
+    hints: Mapped[list[str]] = mapped_column(JSON, default=list)
 
     module: Mapped[LearningModule] = relationship(back_populates="exercises")
     concept: Mapped[Concept] = relationship(back_populates="exercises")

@@ -22,6 +22,7 @@ def seed(db: Session) -> tuple[User, Exercise, Concept]:
     exercise = Exercise(
         module=module,
         concept=concept,
+        slug="sum_1_to_10",
         title="Sum 1..10",
         description="Sum numbers from 1 to 10.",
         reference_solution="print(sum(range(1, 11)))",
