@@ -31,3 +31,13 @@ Milestone 2: exercise environment (exercise seed data, Docker-isolated execution
 - 9 modules, 16 concepts, 18 exercises in `backend/app/seed/curriculum_data.py`; pydantic validation; idempotent loader (`python -m app.seed`).
 - Executed in sandbox: every reference solution passes all of its tests, and no starter code passes all of them (plain Python subprocess, not Docker).
 - NOT executed (needs your machine): `pytest` (new `tests/test_seed.py`), Alembic migration, seeding PostgreSQL.
+
+### Stage 2.2.1: Runner image, settings, and schemas (verified)
+- Built `learnmate-python-runner:1` successfully using Python 3.13.6 slim.
+- Verified non-root execution (UID/GID 10001).
+- Verified read-only runner script and directory permissions.
+- Docker smoke tests: 9/9 passed, including stdin, stdout, exceptions, syntax errors, filesystem restrictions, and network isolation.
+- Execution-specific backend tests: 38 passed.
+- Complete backend test suite: 64 passed.
+- Three non-blocking warnings remain: one Starlette deprecation warning and two SQLAlchemy relationship warnings.
+- Fixed runner directory permissions to allow traversal without granting write access.
