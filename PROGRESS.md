@@ -41,3 +41,18 @@ Milestone 2: exercise environment (exercise seed data, Docker-isolated execution
 - Complete backend test suite: 64 passed.
 - Three non-blocking warnings remain: one Starlette deprecation warning and two SQLAlchemy relationship warnings.
 - Fixed runner directory permissions to allow traversal without granting write access.
+
+### Stage 2.2.2: Host-side Docker execution manager
+- `app/execution/docker_manager.py`; `ExecutionCancelled` added. Runner, schemas and settings unchanged; no new dependencies.
+- Executed in the authoring sandbox (Linux, Python 3.12, no pytest, pydantic or Docker): 37 manager test cases passed using
+  temporary stand-ins for pytest and pydantic. These include fakes and the real `runner.py` as a host subprocess.
+- NOT executed: real `pytest`/pydantic run, any Docker test (`test_docker_integration.py`, 12 cases), Windows.
+
+Verified locally (reported by the developer, before the corrective patch): 101 backend tests in the initial full run,
+12/12 real Docker integration tests, 113/113 in the complete suite with Docker enabled.
+
+#### Corrective patch (awaiting local verification)
+- Added `--init`, `nofile` and `fsize` ulimits; output is now drained before building timeout/overflow results.
+- Fixed a race where stderr overflowing before READY was processed gave `infrastructure_error`.
+- Executed in the authoring sandbox (Linux, temporary pytest/pydantic stand-ins, no Docker): 43 manager test cases passed.
+- NOT executed: real `pytest`, any Docker test (now 14 cases), Windows.

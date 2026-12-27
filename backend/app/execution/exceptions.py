@@ -22,3 +22,7 @@ class RunnerImageMissingError(InfrastructureError):
 
 class RunnerProtocolError(InfrastructureError):
     """The runner did not follow the host/runner protocol (no READY marker, malformed trailer...)."""
+
+
+class ExecutionCancelled(ExecutionError):
+    """The caller cancelled the run. There is no ExecutionResult; the container was removed."""
